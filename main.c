@@ -55,9 +55,7 @@ int main(){
 
     return 0;
 }   
-
-//The function returns a bool: true if a difficulty is selected and setup succeeds, or false if the player chooses the Back option.
-bool difficulty(int *max, int *randomNum){
+void difficulty(int *max, int *randomNum){
     int difficultyOpt;
 
     do{
@@ -66,15 +64,15 @@ bool difficulty(int *max, int *randomNum){
             printf("2. MEDIUM (1-50)\n");
             printf("3. HARD (1-100)\n");
             printf("4. EXTREME (1-1000)\n");
-            printf("5. Back\n");
+       
 
-            printf("Select Difficulty (1-5): ");
+            printf("Select Difficulty (1-4): ");
             scanf("%d", &difficultyOpt);
 
-       if(difficultyOpt < 1 || difficultyOpt > 5){
+       if(difficultyOpt < 1 || difficultyOpt > 4){
             printf("Invalid Input\n");
         }
-    }while(difficultyOpt < 1 || difficultyOpt > 5);
+    }while(difficultyOpt < 1 || difficultyOpt > 4);
 
     //Selecting Range of Random Numbers
     switch(difficultyOpt){
@@ -90,17 +88,12 @@ bool difficulty(int *max, int *randomNum){
         case 4:
             *max = 1000;
             break;
-        case 5:
-            return false;
-            
         default:
             printf("Invalid Input\n");
     }
     
     srand(time(NULL));
     *randomNum = (rand() % *max) + 1;
-
-    return true;
 }
 
 void doSingle(){
@@ -110,9 +103,7 @@ void doSingle(){
     int guess = 0;
     int attempts = 0;
     
-    if(!difficulty(&max, &randomNum)){
-        return; // Back to menu
-    }
+    difficulty(&max, &randomNum);
 
     printf("Guess a Number between 1 - %d\n ", max);
     while(guess != randomNum){
