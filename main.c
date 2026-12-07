@@ -1,22 +1,19 @@
 #include <stdio.h>
-#include <time.h>   // For Random Number generator
-#include <stdlib.h> //Used for generating pseudo-random numbers,
-#include <string.h> //Used for sorting Players Name
-// Functions
+#include <time.h>
+#include <stdlib.h>
+#include <string.h>
+
 void doSingle();
 void doMulti();
-// start
+
 const char *SEPERATOR1 = "=========================================";
 const char *SEPERATOR2 = "-----------------------------------------";
 
 int main(){
-    // Variables
     int menuOpt;
-
-    // Title
+    
     printf("====== RANDOM NUMBER GUESSING GAME ======\n");
 
-    // Menu
     while (1)
     {
         printf("%s\n", SEPERATOR1);
@@ -52,8 +49,7 @@ int main(){
         {
             printf("%s\n", SEPERATOR1);
             printf("\nINVALID INPUT\n\n");
-            while ((menuOpt = getchar() != '\n' && menuOpt != EOF))
-                ; // Removing User Input
+            while ((menuOpt = getchar() != '\n' && menuOpt != EOF));
         }
     }
 }
@@ -79,13 +75,11 @@ void difficulty(int *max, int *randomNum){
         if (difficultyOpt < 1 || difficultyOpt > 4)
         {
             printf("INVALID INPUT\n");
-            while ((difficultyOpt = getchar()) != '\n' && difficultyOpt != EOF)
-                ; // Removing User Input
+            while ((difficultyOpt = getchar()) != '\n' && difficultyOpt != EOF);
         }
 
     } while (difficultyOpt < 1 || difficultyOpt > 4);
 
-    // Selecting Range of Random Numbers
     switch (difficultyOpt)
     {
     case 1:
@@ -102,7 +96,7 @@ void difficulty(int *max, int *randomNum){
         break;
     default:
         printf("\nINVALID INPUT\n");
-        while ((difficultyOpt = getchar()) != '\n' && difficultyOpt != EOF); // Removing User Input
+        while ((difficultyOpt = getchar()) != '\n' && difficultyOpt != EOF);
     }
 
     srand(time(NULL));
@@ -155,8 +149,6 @@ void doSingle(){
             printf("%s\n", SEPERATOR2);
             printf("THE NUMBER WAS: %d\n", randomNum);
             printf("TOTAL ATTEMPTS: %d\n", attempts);
-            // printf("%s\n", SEPERATOR1);
-            // printf("\n");
         }
     }
 }
@@ -252,7 +244,6 @@ void doMulti(){
         placement[i] = attempts;
     }
 
-    // Sorting placement along with player names
     for (int i = 0; i < players; i++)
     {
         for (int j = 0; j < (players - 1); j++)
@@ -271,7 +262,6 @@ void doMulti(){
             }
         }
     }
-
     printf("\n");
     printf("===== RANKING =====\n");
     for (int i = 0; i < players; i++){
