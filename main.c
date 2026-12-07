@@ -26,27 +26,21 @@ int main(){
         printf("Select (1-3): ");
         scanf("%d", &menuOpt);
 
-        if (menuOpt == 1)
-        {
+        if (menuOpt == 1){
             doSingle();
         }
-        else if (menuOpt == 2)
-        {
+        else if (menuOpt == 2){
             doMulti();
         }
-        else if (menuOpt == 3)
-        {
+        else if (menuOpt == 3){
             printf("\n%s\n", SEPERATOR1);
-            for (int i = 3; i > 0; i--)
-            {
+            for (int i = 3; i > 0; i--){
                 printf("Shutting down in: %d\n", i);
             }
-
             printf("Bye Bye\n");
             break;
         }
-        else
-        {
+        else{
             printf("%s\n", SEPERATOR1);
             printf("\nINVALID INPUT\n\n");
             while ((menuOpt = getchar() != '\n' && menuOpt != EOF));
