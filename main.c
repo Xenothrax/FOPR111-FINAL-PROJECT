@@ -14,8 +14,7 @@ int main(){
     
     printf("====== RANDOM NUMBER GUESSING GAME ======\n");
 
-    while (1)
-    {
+    while (1){
         printf("%s\n", SEPERATOR1);
         printf("Menu:\n");
         printf("1. Singleplayer\n");
@@ -51,8 +50,7 @@ int main(){
 void difficulty(int *max, int *randomNum){
     int difficultyOpt;
 
-    do
-    {
+    do{
         printf("\n");
         printf("%s\n", SEPERATOR1);
         printf("DIFFICULTY\n");
@@ -66,16 +64,14 @@ void difficulty(int *max, int *randomNum){
         printf("%s\n", SEPERATOR1);
         printf("\n");
 
-        if (difficultyOpt < 1 || difficultyOpt > 4)
-        {
+        if (difficultyOpt < 1 || difficultyOpt > 4){
             printf("INVALID INPUT\n");
             while ((difficultyOpt = getchar()) != '\n' && difficultyOpt != EOF);
         }
 
     } while (difficultyOpt < 1 || difficultyOpt > 4);
 
-    switch (difficultyOpt)
-    {
+    switch (difficultyOpt){
     case 1:
         *max = 10;
         break;
@@ -109,17 +105,14 @@ void doSingle(){
     printf("%s\n", SEPERATOR1);
     printf("Guess a Number between 1 - %d\n", max);
     printf("%s\n", SEPERATOR2);
-    while (guess != randomNum)
-    {
+    while (guess != randomNum){
 
         printf("Enter your Guess: ");
         attempts++;
 
-        if (scanf("%d", &guess) != 1)
-        {
+        if (scanf("%d", &guess) != 1){
             printf("\nINVALID INPUT\n");
-            while ((guess = getchar()) != '\n' && guess != EOF)
-                ;
+            while ((guess = getchar()) != '\n' && guess != EOF);
             --attempts;
             printf("%s\n", SEPERATOR2);
             printf("%s\n", SEPERATOR1);
@@ -127,18 +120,15 @@ void doSingle(){
             printf("%s\n", SEPERATOR2);
             continue;
         }
-        else if (guess < randomNum)
-        {
+        else if (guess < randomNum){
             printf("\nTOO LOW! TRY AGAIN\n");
             printf("%s\n", SEPERATOR2);
         }
-        else if (guess > randomNum)
-        {
+        else if (guess > randomNum){
             printf("\nTOO HIGH! TRY AGAIN\n");
             printf("%s\n", SEPERATOR2);
         }
-        else if (guess == randomNum)
-        {
+        else if (guess == randomNum){
             printf("\nYOU GOT IT!\n");
             printf("%s\n", SEPERATOR2);
             printf("THE NUMBER WAS: %d\n", randomNum);
@@ -157,46 +147,36 @@ void doMulti(){
     difficulty(&max, &randomNum);
 
     printf("%s\n", SEPERATOR1);
-    while (players < 2 || players > 6)
-    {
-
+    while (players < 2 || players > 6){
         printf("Enter the Number of Players (2-6): ");
-
-        if (scanf("%d", &players) != 1)
-        {
+        if (scanf("%d", &players) != 1){
             printf("%s\n", SEPERATOR2);
             printf("INVALID INPUT\n");
             printf("%s\n", SEPERATOR2);
-            while ((players = getchar()) != '\n' && players != EOF)
-                ;
+            while ((players = getchar()) != '\n' && players != EOF);
             continue;
         }
-        else if (players < 2 || players > 6)
-        {
+        else if (players < 2 || players > 6){
             printf("%s\n", SEPERATOR2);
             printf("Only enter (2 - 6) players\n");
             printf("%s\n", SEPERATOR2);
         }
     }
     printf("%s\n", SEPERATOR2);
-    // Players Names
-    for (int i = 0; i < players; i++)
-    {
+    
+    for (int i = 0; i < players; i++){
         printf("Enter name of Player %d: ", i + 1);
         scanf("%s", &playerName[i]);
     }
     printf("%s\n", SEPERATOR1);
 
-    for (int i = 0; i < players; i++)
-    {
-
+    for (int i = 0; i < players; i++){
         int guess = 0;
         int attempts = 0;
         printf("%s\n", SEPERATOR2);
         printf("Guess a Number between 1 - %d\n", max);
 
-        do
-        {
+        do{
             printf("\n");
             printf("%s's Turns\n", playerName[i]);
             printf("-------------\n");
@@ -204,8 +184,7 @@ void doMulti(){
             printf("Enter your Guess: ");
             attempts++;
 
-            if (scanf("%d", &guess) != 1)
-            {
+            if (scanf("%d", &guess) != 1){
                 printf("\nINVALID INPUT\n");
                 while ((guess = getchar()) != '\n' && guess != EOF);
                 --attempts;
@@ -213,18 +192,15 @@ void doMulti(){
                 printf("%s\n", SEPERATOR1);
                 printf("Guess a Number between 1 - %d\n", max);
             }
-            else if (guess < randomNum)
-            {
+            else if (guess < randomNum){
                 printf("TOO LOW! TRY AGAIN\n");
                 printf("%s\n", SEPERATOR2);
             }
-            else if (guess > randomNum)
-            {
+            else if (guess > randomNum){
                 printf("TOO HIGH! TRY AGAIN\n");
                 printf("%s\n", SEPERATOR2);
             }
-            else if (guess == randomNum)
-            {
+            else if (guess == randomNum){
                 printf("YOU GOT IT!\n");
                 printf("%s\n", SEPERATOR2);
                 printf("THE NUMBER WAS: %d\n", randomNum);
@@ -238,12 +214,9 @@ void doMulti(){
         placement[i] = attempts;
     }
 
-    for (int i = 0; i < players; i++)
-    {
-        for (int j = 0; j < (players - 1); j++)
-        {
-            if (placement[j] > placement[j + 1])
-            {
+    for (int i = 0; i < players; i++){
+        for (int j = 0; j < (players - 1); j++){
+            if (placement[j] > placement[j + 1]){
                 int temp = placement[j];
                 placement[j] = placement[j + 1];
                 placement[j + 1] = temp;
